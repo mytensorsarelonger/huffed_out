@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #050507;
+    font-family: 'Rajdhani', sans-serif;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.2);
+    text-transform: uppercase;
+    margin-top: 30px;
+    margin-bottom: 4px;
+  }
+
+  .label:first-child { margin-top: 0; }
+
+  .sublabel {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.12);
+    margin-bottom: 10px;
+    max-width: 680px;
+    text-align: center;
+  }
+
+  /* ---- SHARED CARD STYLES ---- */
+  .card {
+    width: 680px;
+    height: 380px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 55px;
+  }
+
+  .hook {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+  }
+
+  .hook strong { font-weight: 700; }
+  .hook .red { color: #ff4444; font-weight: 700; }
+  .hook .green { color: #00ff88; font-weight: 700; }
+  .hook .amber { color: #ffaa00; font-weight: 700; }
+  .hook .dim { color: rgba(255,255,255,0.35); font-weight: 300; }
+
+  .breadcrumb {
+    position: absolute;
+    bottom: 22px;
+    right: 28px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.3;
+  }
+
+  .breadcrumb-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #00ff88;
+    text-transform: uppercase;
+  }
+
+  .mini-roach { width: 14px; height: 14px; opacity: 0.8; }
+  .mini-roach svg { width: 100%; height: 100%; }
+
+  .scanline {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: rgba(0, 255, 136, 0.06);
+    z-index: 3;
+    animation: scan 4s linear infinite;
+  }
+
+  @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+  .glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  @keyframes breathe { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  /* ---- VARIANT SPECIFIC ---- */
+
+  /* V1 - The Original (renters) */
+  .v1 { background: linear-gradient(165deg, #0c0e15 0%, #0a0c12 50%, #0e1018 100%); }
+  .v1 .glow { background: radial-gradient(ellipse, rgba(255,60,60,0.04) 0%, transparent 60%); }
+
+  /* V2 - The Outvoted FC */
+  .v2 { background: linear-gradient(165deg, #0e0c15 0%, #0c0a14 50%, #100e18 100%); }
+  .v2 .glow { background: radial-gradient(ellipse, rgba(120,60,255,0.04) 0%, transparent 60%); }
+
+  /* V3 - The Evicted */
+  .v3 { background: linear-gradient(165deg, #150c0c 0%, #120a0a 50%, #180e0e 100%); }
+  .v3 .glow { background: radial-gradient(ellipse, rgba(255,60,30,0.05) 0%, transparent 60%); }
+
+  /* V4 - The Mystery / Curiosity */
+  .v4 { background: linear-gradient(165deg, #0a0f0c 0%, #080d0a 50%, #0c120e 100%); }
+  .v4 .glow { background: radial-gradient(ellipse, rgba(0,255,136,0.04) 0%, transparent 60%); }
+
+  /* V5 - The Shame */
+  .v5 { background: linear-gradient(165deg, #0f0e0c 0%, #0d0c0a 50%, #12110e 100%); }
+  .v5 .glow { background: radial-gradient(ellipse, rgba(255,170,0,0.04) 0%, transparent 60%); }
+
+  /* V6 - The Counter-Narrative (for Reddit) */
+  .v6 {
+    background: linear-gradient(165deg, #0c0e15 0%, #0a0c12 50%, #0e1018 100%);
+    height: auto;
+    min-height: 380px;
+    padding: 50px 0;
+  }
+  .v6 .glow { background: radial-gradient(ellipse, rgba(255,255,255,0.02) 0%, transparent 60%); }
+
+  .v6 .content { padding: 0 50px; }
+  .v6-hook { font-size: 32px; }
+
+  .stat-row {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin-top: 30px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: #ff4444;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.25);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .hook-sm {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.35);
+    margin-top: 28px;
+    letter-spacing: 1px;
+  }
+
+  .hook-sm .green { color: #00ff88; font-weight: 600; }
+
+  /* Mobile responsive */
+  @media (max-width: 720px) {
+    body {
+      padding: 20px 10px;
+    }
+
+    .card {
+      width: 100%;
+      height: auto;
+      min-height: 280px;
+    }
+
+    .content {
+      padding: 30px 20px;
+    }
+
+    .hook {
+      font-size: 26px;
+    }
+
+    .v6 .content {
+      padding: 30px 20px;
+    }
+
+    .v6-hook {
+      font-size: 22px;
+    }
+
+    .stat-row {
+      gap: 24px;
+    }
+
+    .stat-num {
+      font-size: 28px;
+    }
+
+    .stat-label {
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .hook-sm {
+      font-size: 15px;
+    }
+
+    .label {
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .sublabel {
+      font-size: 12px;
+    }
+
+    .breadcrumb-text {
+      font-size: 8px;
+      letter-spacing: 2px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- VARIANT 1: The Original - Targeting Renters -->
+<div class="label">Variant 1 — The Renter</div>
+<div class="sublabel">For current renters & krabbers who remember when they used to PvP</div>
+<div class="card v1">
+  <div class="glow"></div>
+  <div class="scanline"></div>
+  <div class="content">
+    <div class="hook">
+      You used to <span class="green">fight</span> for your hole.<br>
+      Now you <span class="red">pay rent</span>.
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <span class="breadcrumb-text">Huffed Out</span>
+    <div class="mini-roach"><svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="55" rx="18" ry="25" fill="#00ff88" opacity="0.6"/><ellipse cx="50" cy="38" rx="10" ry="12" fill="#00ff88" opacity="0.7"/><path d="M44 28 Q35 12 25 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/><path d="M56 28 Q65 12 75 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/></svg></div>
+  </div>
+</div>
+
+<!-- VARIANT 2: The Outvoted FC -->
+<div class="label">Variant 2 — The Outvoted FC</div>
+<div class="sublabel">For WHCFC FCs and directors who got steamrolled by the 2/3 vote</div>
+<div class="card v2">
+  <div class="glow"></div>
+  <div class="scanline"></div>
+  <div class="content">
+    <div class="hook">
+      Your vote was <span class="red">2 to 1</span>.<br>
+      You still lost.<br>
+      <span class="dim">Sound like a coalition to you?</span>
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <span class="breadcrumb-text">Huffed Out</span>
+    <div class="mini-roach"><svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="55" rx="18" ry="25" fill="#00ff88" opacity="0.6"/><ellipse cx="50" cy="38" rx="10" ry="12" fill="#00ff88" opacity="0.7"/><path d="M44 28 Q35 12 25 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/><path d="M56 28 Q65 12 75 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/></svg></div>
+  </div>
+</div>
+
+<!-- VARIANT 3: The Evicted -->
+<div class="label">Variant 3 — The Evicted</div>
+<div class="sublabel">For FFEW, VI.TA, and every small corp that got stomped for content</div>
+<div class="card v3">
+  <div class="glow"></div>
+  <div class="scanline"></div>
+  <div class="content">
+    <div class="hook">
+      They didn't evict you because you were <span class="red">a threat</span>.<br>
+      They evicted you because you <span class="green">undocked</span>.
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <span class="breadcrumb-text">Huffed Out</span>
+    <div class="mini-roach"><svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="55" rx="18" ry="25" fill="#00ff88" opacity="0.6"/><ellipse cx="50" cy="38" rx="10" ry="12" fill="#00ff88" opacity="0.7"/><path d="M44 28 Q35 12 25 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/><path d="M56 28 Q65 12 75 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/></svg></div>
+  </div>
+</div>
+
+<!-- VARIANT 4: The Mystery -->
+<div class="label">Variant 4 — The Mystery</div>
+<div class="sublabel">Pure curiosity bait. No context. Just a vibe. For signatures & bios.</div>
+<div class="card v4">
+  <div class="glow"></div>
+  <div class="scanline"></div>
+  <div class="content">
+    <div class="hook">
+      The walls have <span class="green">roaches</span>.
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <span class="breadcrumb-text">Huffed Out</span>
+    <div class="mini-roach"><svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="55" rx="18" ry="25" fill="#00ff88" opacity="0.6"/><ellipse cx="50" cy="38" rx="10" ry="12" fill="#00ff88" opacity="0.7"/><path d="M44 28 Q35 12 25 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/><path d="M56 28 Q65 12 75 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/></svg></div>
+  </div>
+</div>
+
+<!-- VARIANT 5: The Shame -->
+<div class="label">Variant 5 — The Shame</div>
+<div class="sublabel">For wormholers who know J-space culture died. Nostalgia as a weapon.</div>
+<div class="card v5">
+  <div class="glow"></div>
+  <div class="scanline"></div>
+  <div class="content">
+    <div class="hook">
+      Wormhole space used to be <span class="amber">the last frontier</span>.<br>
+      Now it's a <span class="red">gated community</span>.
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <span class="breadcrumb-text">Huffed Out</span>
+    <div class="mini-roach"><svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="55" rx="18" ry="25" fill="#00ff88" opacity="0.6"/><ellipse cx="50" cy="38" rx="10" ry="12" fill="#00ff88" opacity="0.7"/><path d="M44 28 Q35 12 25 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/><path d="M56 28 Q65 12 75 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/></svg></div>
+  </div>
+</div>
+
+<!-- VARIANT 6: The Counter-Narrative (Reddit infographic) -->
+<div class="label">Variant 6 — The Infographic</div>
+<div class="sublabel">Data-driven shame. For Reddit posts and longer Discord drops.</div>
+<div class="card v6">
+  <div class="glow"></div>
+  <div class="scanline"></div>
+  <div class="content">
+    <div class="hook v6-hook">
+      The state of <span class="red">wormhole space</span>.
+    </div>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-num">27</div>
+        <div class="stat-label">Fortizars fueled</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Man deciding</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Votes that matter</div>
+      </div>
+    </div>
+    <div class="hook-sm">
+      Maybe it's time the <span class="green">walls</span> fought back.
+    </div>
+  </div>
+  <div class="breadcrumb">
+    <span class="breadcrumb-text">Huffed Out</span>
+    <div class="mini-roach"><svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="55" rx="18" ry="25" fill="#00ff88" opacity="0.6"/><ellipse cx="50" cy="38" rx="10" ry="12" fill="#00ff88" opacity="0.7"/><path d="M44 28 Q35 12 25 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/><path d="M56 28 Q65 12 75 8" stroke="#00ff88" stroke-width="2" fill="none" opacity="0.5"/></svg></div>
+  </div>
+</div>
+
+</body>
+</html>
